@@ -1,6 +1,6 @@
 package com.mattarod.ld27.gameObjects;
 
-import flixel.group.FlxTypedGroup;
+import flixel.group.FlxGroup.FlxTypedGroup;
 
 class EnemyGroup extends FlxTypedGroup<EnemySprite> {
 
@@ -16,13 +16,13 @@ class EnemyGroup extends FlxTypedGroup<EnemySprite> {
 		sleepingEnemies.add(enemy);
 	}
 	
-	public override function update() {
+	public override function update(elapsed:Float) {
 		for (enemy in sleepingEnemies) {
 			if (enemy.tryToAwaken()) {
 				sleepingEnemies.remove(enemy);
 			}
 		}
 		
-		super.update();
+		super.update(elapsed);
 	}
 }

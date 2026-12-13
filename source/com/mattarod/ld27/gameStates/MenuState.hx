@@ -64,11 +64,11 @@ class MenuState extends FlxState {
 		add(t11);
 	}
 	
-	public override function update() {
-		super.update();
+	public override function update(elapsed:Float) {
+		super.update(elapsed);
 		
 		if (FlxG.keys.justPressed.ANY ) {
-			FlxG.switchState(new GameState());
+			FlxG.switchState(GameState.new);
 		}
 	}
 }

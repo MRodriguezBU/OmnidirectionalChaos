@@ -18,12 +18,12 @@ import com.mattarod.ld27.gameObjects.scripts.WildAction;
 import com.mattarod.ld27.Registry;
 import flixel.FlxG;
 import flixel.FlxObject;
-import flixel.util.FlxPoint;
+import flixel.math.FlxPoint;
 import flixel.FlxSprite;
 import flixel.FlxState;
 import flixel.text.FlxText;
 import flixel.tile.FlxTilemap;
-import flixel.group.FlxTypedGroup;
+import flixel.group.FlxGroup.FlxTypedGroup;
 import openfl.Assets;
 
 class GameState extends FlxState {
@@ -32,7 +32,7 @@ class GameState extends FlxState {
 	
 	private var _definedSecond:Float;
 	function get_definedSecond():Float { return _definedSecond; }
-	public var definedSecond(get_definedSecond, null):Float;
+	public var definedSecond(get, null):Float;
 	
 	private var playerSprite:PlayerSprite;
 	private var tilemap:FlxTilemap;
@@ -52,10 +52,10 @@ class GameState extends FlxState {
 	
 	private var _time:Float = 0;
 	function get_time():Float {	return _time; }
-	public var time(get_time, null):Float;
+	public var time(get, null):Float;
 	
 	function get_gameOver():Bool { return Type.enumEq(mode, GameStateMode.GAMEOVER); }
-	public var gameOver(get_gameOver, null):Bool;
+	public var gameOver(get, null):Bool;
 	
 	public override function create():Void {
 		Registry.gameState = this;
@@ -72,11 +72,11 @@ class GameState extends FlxState {
 		add(playerSprite);
 		
 		tilemap = new FlxTilemap();
-		tilemap.loadMap(Assets.getText("level/lvl1.csv"), "png/tiles.png", TILE_LENGTH, TILE_LENGTH, 1);
+		tilemap.loadMapFromCSV(Assets.getText("level/lvl1.csv"), "png/tiles.png", TILE_LENGTH, TILE_LENGTH, 1);
 		
 		add(tilemap);
 		
-		FlxG.camera.setBounds(TILE_LENGTH, 2 * TILE_LENGTH, 20 * TILE_LENGTH, 15 * TILE_LENGTH);
+		FlxG.camera.setScrollBoundsRect(TILE_LENGTH, 2 * TILE_LENGTH, 20 * TILE_LENGTH, 15 * TILE_LENGTH);
 		
 		//FlxG.camera.follow(playerSprite);
 		
@@ -126,7 +126,7 @@ class GameState extends FlxState {
 		}
 	}
 	
-	public override function update():Void {
+	public override function update(elapsed:Float):Void {
 		if (FlxG.keys.justPressed.M) {
 			Registry.muteMusic = !Registry.muteMusic;
 			if (Registry.muteMusic) {
@@ -161,25 +161,25 @@ class GameState extends FlxState {
 				return;
 				
 			case GAMEOVER:
-				super.update();
+				super.update(elapsed);
 				
 				_time += FlxG.elapsed;
 				gameOverDuration -= FlxG.elapsed;
 				
 				if (gameOverDuration < 0) {
-					FlxG.switchState(new MenuState());
+					FlxG.switchState(MenuState.new);
 				}
 				
 				return;
 				
 			case WIN:
-				super.update();
+				super.update(elapsed);
 				
 				countdownText.text = "YOU WIN!";
 				timeText.text = "TIME: 10.00";
 				
 			case GO:
-				super.update();
+				super.update(elapsed);
 				
 				_time += FlxG.elapsed;
 				
@@ -259,7 +259,7 @@ class GameState extends FlxState {
 	public function end() {
 		closeSubState();
 		FlxG.sound.destroy();
-		FlxG.switchState(new MenuState());
+		FlxG.switchState(MenuState.new);
 	}
 	
 	private function populateEnemyGroup():Void {
@@ -594,7 +594,7 @@ class GameState extends FlxState {
 				deathsText.y -= 2 * TILE_LENGTH;
 				bestText.y -= 2 * TILE_LENGTH;
 				
-				FlxG.camera.setBounds(TILE_LENGTH, 0, 20 * TILE_LENGTH, 15 * TILE_LENGTH);
+				FlxG.camera.setScrollBoundsRect(TILE_LENGTH, 0, 20 * TILE_LENGTH, 15 * TILE_LENGTH);
 				playerSprite.y -= 2 * TILE_LENGTH;
 				lava.y -= 2 * TILE_LENGTH;
 			}

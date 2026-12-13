@@ -7,7 +7,7 @@ import com.mattarod.ld27.gameObjects.scripts.WaitAction;
 import com.mattarod.ld27.Registry;
 import flixel.FlxG;
 import flixel.FlxSprite;
-import flixel.util.FlxPoint;
+import flixel.math.FlxPoint;
 
 class EnemySprite extends FlxSprite {
 
@@ -63,7 +63,7 @@ class EnemySprite extends FlxSprite {
 			return;
 		}
 		
-		while (!Std.is(currentAction, WaitAction)) {
+		while (!Std.isOfType(currentAction, WaitAction)) {
 			currentAction.act(this);
 			currentAction = script.nextAction();
 		}
@@ -95,13 +95,13 @@ class EnemySprite extends FlxSprite {
 		return false;
 	}
 	
-	public override function update():Void {
+	public override function update(elapsed:Float):Void {
 		if (nextActionTime != NEVER &&
 			Registry.gameState.time + (FlxG.elapsed / 2) >= nextActionTime &&
 			(!haltOnGameOver || !Registry.gameState.gameOver)) {
 			nextAction();
 		}
 		
-		super.update();
+		super.update(elapsed);
 	}
 }

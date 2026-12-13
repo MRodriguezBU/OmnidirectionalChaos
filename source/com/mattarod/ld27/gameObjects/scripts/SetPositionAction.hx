@@ -1,7 +1,7 @@
 package com.mattarod.ld27.gameObjects.scripts;
 
 import com.mattarod.ld27.gameObjects.EnemySprite;
-import flixel.util.FlxPoint;
+import flixel.math.FlxPoint;
 
 class SetPositionAction implements ScriptAction {
 

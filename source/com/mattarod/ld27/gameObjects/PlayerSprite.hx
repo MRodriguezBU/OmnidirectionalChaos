@@ -3,7 +3,7 @@ package com.mattarod.ld27.gameObjects;
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.FlxSprite;
-import flixel.util.FlxPoint;
+import flixel.math.FlxPoint;
 
 class PlayerSprite extends FlxSprite {
 	
@@ -19,8 +19,8 @@ class PlayerSprite extends FlxSprite {
 		
 		loadGraphic("png/hero.png", false);
 		
-		this.setFacingFlip(FlxObject.LEFT, true, false);
-		this.setFacingFlip(FlxObject.RIGHT, false, false);
+		this.setFacingFlip(flixel.util.FlxDirectionFlags.LEFT, true, false);
+		this.setFacingFlip(flixel.util.FlxDirectionFlags.RIGHT, false, false);
 		
 		height -= 3;
 		width -= 14;
@@ -32,9 +32,9 @@ class PlayerSprite extends FlxSprite {
 		state = PlayerState.ON_LAND;
 	}
 	
-	public override function update() {
+	public override function update(elapsed:Float) {
 		if (!alive) {
-			super.update();
+			super.update(elapsed);
 			return;
 		}
 		
@@ -47,16 +47,16 @@ class PlayerSprite extends FlxSprite {
 		
 		if (left && !right) {
 			velocity.x = -WALK_SPEED;
-			facing = FlxObject.LEFT;
+			facing = flixel.util.FlxDirectionFlags.LEFT;
 		} else if (!left && right) {
 			velocity.x = WALK_SPEED;
-			facing = FlxObject.RIGHT;
+			facing = flixel.util.FlxDirectionFlags.RIGHT;
 		} else {
 			velocity.x = 0;
 		}
 		
 		// Jump
-		if (justJumped && isTouching(FlxObject.FLOOR)) {
+		if (justJumped && isTouching(flixel.util.FlxDirectionFlags.FLOOR)) {
 			velocity.y = JUMP_SPEED;
 			FlxG.sound.play("Jump");
 		}
@@ -66,14 +66,14 @@ class PlayerSprite extends FlxSprite {
 			velocity.y = 0;
 		}
 		
-		if (Type.enumEq(state, PlayerState.IN_AIR) && isTouching(FlxObject.FLOOR)) {
+		if (Type.enumEq(state, PlayerState.IN_AIR) && isTouching(flixel.util.FlxDirectionFlags.FLOOR)) {
 			state = PlayerState.ON_LAND;
 			FlxG.sound.play("Land");
-		} else if (Type.enumEq(state, PlayerState.ON_LAND) && !isTouching(FlxObject.FLOOR) && velocity.y != 0) {
+		} else if (Type.enumEq(state, PlayerState.ON_LAND) && !isTouching(flixel.util.FlxDirectionFlags.FLOOR) && velocity.y != 0) {
 			state = PlayerState.IN_AIR;
 		}
 		
-		super.update();
+		super.update(elapsed);
 	}
 	
 }

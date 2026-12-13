@@ -2,7 +2,7 @@ package com.mattarod.ld27.gameObjects.scripts;
 
 import com.mattarod.ld27.gameObjects.EnemySprite;
 import com.mattarod.ld27.Registry;
-import flixel.util.FlxPoint;
+import flixel.math.FlxPoint;
 
 class SetVelocityAction implements ScriptAction {
 
