@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	
+	<app title="Omnidirectional Chaos" file="chaos" main="com.mattarod.ld27.Main" version="0.2" company="Matthew Rodriguez" />
+	
+	<window background="#000000" vsync="true" hardware="true" resizable="true" orientation="landscape" fps="60" height="480" width="640"/>
+	<window unless="web" resizeable="true" fullscreen="false"/>
+	
+	<app if="release" preloader="flixel.system.FlxPreloader"/>
+	
+	<set value="11.8" name="SWF_VERSION"/>
+	
+	<classpath name="source" />
+	
+	<set if="debug" value="export" name="BUILD_DIR"/>
+	<set if="release" value="release" name="BUILD_DIR"/>
+	
+	<haxelib name="flixel"/>
+	
+	<assets path="assets" exclude="*.mp3" if="desktop" >
+		<sound path="sfx/beep.wav" id="Beep" />
+		<sound path="sfx/ready.wav" id="Ready" />
+		<sound path="sfx/go.wav" id="Go" />
+		<sound path="sfx/jump.wav" id="Jump" />
+		<sound path="sfx/land.wav" id="Land" />
+		<sound path="sfx/crash.wav" id="Crash" />
+		<sound path="sfx/death.wav" id="Death" />
+		<sound path="sfx/laser.wav" id="Laser" />
+		<sound path="sfx/spike.wav" id="Spike" />
+		<sound path="sfx/fall.wav" id="Fall" />
+		<sound path="sfx/lava.wav" id="Lava" />
+		<sound path="sfx/bigcrash.wav" id="BigCrash" />
+		
+		<sound path="bgm/superlol.wav" id="superlol" />
+		
+	</assets>
+	
+	<assets path="assets" exclude="*.wav" if="flash" >
+		<sound path="sfx/beep.mp3" id="Beep" />
+		<sound path="sfx/ready.mp3" id="Ready" />
+		<sound path="sfx/go.mp3" id="Go" />
+		<sound path="sfx/jump.mp3" id="Jump" />
+		<sound path="sfx/land.mp3" id="Land" />
+		<sound path="sfx/crash.mp3" id="Crash" />
+		<sound path="sfx/death.mp3" id="Death" />
+		<sound path="sfx/laser.mp3" id="Laser" />
+		<sound path="sfx/spike.mp3" id="Spike" />
+		<sound path="sfx/fall.mp3" id="Fall" />
+		<sound path="sfx/lava.mp3" id="Lava" />
+		<sound path="sfx/bigcrash.mp3" id="BigCrash" />
+		
+		<sound path="bgm/superlol.mp3" id="superlol" />
+	</assets>
+	
+	<assets path="assets/png" rename="png" />
+	<assets path="assets/level" rename="level" />
+	<assets path="assets/sfx" rename="sfx" />
+	<assets path="assets/fonts" rename="fonts" />
+	
+	<icon name="assets/HaxeFlixel.svg" />
+	
+	<!-- Disable the Flixel core debugger for a release build -->
+	<haxedef name="FLX_NO_DEBUG" if="release" />
+</project>
