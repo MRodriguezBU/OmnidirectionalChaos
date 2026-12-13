@@ -273,15 +273,15 @@ class GameState extends FlxState {
 		lavaScript.addAction(new SleepAction(2.5 * definedSecond));
 		lavaScript.addAction(new PlaySoundAction("Lava"));
 		lavaScript.addAction(new SetVelocityAction(new FlxPoint(0,  -1.5 * TILE_LENGTH)));
-		lavaScript.addAction(new WaitAction(5 * definedSecond));
+		lavaScript.addAction(new WaitUntilAction(7.5 * definedSecond));
 		
 		lavaScript.addAction(new SetPositionAction(new FlxPoint(2 * TILE_LENGTH, 5.5 * TILE_LENGTH)));
 		lavaScript.addAction(new SetVelocityAction(new FlxPoint(0,  2 * TILE_LENGTH)));
-		lavaScript.addAction(new WaitAction(1.5 * definedSecond));
+		lavaScript.addAction(new WaitUntilAction(9.0 * definedSecond));
 		
 		lavaScript.addAction(new SetPositionAction(new FlxPoint(2 * TILE_LENGTH, 8.5 * TILE_LENGTH)));
 		lavaScript.addAction(new SetVelocityAction(new FlxPoint(0,  -2 * TILE_LENGTH)));
-		lavaScript.addAction(new WaitAction(definedSecond));
+		lavaScript.addAction(new WaitUntilAction(10.0 * definedSecond));
 		
 		lavaScript.addAction(new SetPositionAction(new FlxPoint(2 * TILE_LENGTH, 6.5 * TILE_LENGTH)));
 		lavaScript.addAction(new SetVelocityAction(new FlxPoint(0,  0)));
