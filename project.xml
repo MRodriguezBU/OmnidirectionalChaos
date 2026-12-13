@@ -31,26 +31,9 @@
 		<sound path="sfx/lava.wav" id="Lava" />
 		<sound path="sfx/bigcrash.wav" id="BigCrash" />
 		
-		<sound path="bgm/superlol.wav" id="superlol" />
-		
+		<sound path="bgm/superlol.wav" id="superlol" />		
 	</assets>
-	
-	<assets path="assets" exclude="*.wav" if="flash" >
-		<sound path="sfx/beep.mp3" id="Beep" />
-		<sound path="sfx/ready.mp3" id="Ready" />
-		<sound path="sfx/go.mp3" id="Go" />
-		<sound path="sfx/jump.mp3" id="Jump" />
-		<sound path="sfx/land.mp3" id="Land" />
-		<sound path="sfx/crash.mp3" id="Crash" />
-		<sound path="sfx/death.mp3" id="Death" />
-		<sound path="sfx/laser.mp3" id="Laser" />
-		<sound path="sfx/spike.mp3" id="Spike" />
-		<sound path="sfx/fall.mp3" id="Fall" />
-		<sound path="sfx/lava.mp3" id="Lava" />
-		<sound path="sfx/bigcrash.mp3" id="BigCrash" />
-		
-		<sound path="bgm/superlol.mp3" id="superlol" />
-	</assets>
+
 	
 	<assets path="assets/png" rename="png" />
 	<assets path="assets/level" rename="level" />
@@ -61,4 +44,6 @@
 	
 	<!-- Disable the Flixel core debugger for a release build -->
 	<haxedef name="FLX_NO_DEBUG" if="release" />
+	
+	<haxeflag name="--no-inline" if="neko" />
 </project>

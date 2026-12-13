@@ -16,6 +16,7 @@ import com.mattarod.ld27.gameObjects.scripts.WaitAction;
 import com.mattarod.ld27.gameObjects.scripts.WaitUntilAction;
 import com.mattarod.ld27.gameObjects.scripts.WildAction;
 import com.mattarod.ld27.Registry;
+import flixel.util.FlxColor;
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -23,6 +24,7 @@ import flixel.FlxSprite;
 import flixel.FlxState;
 import flixel.text.FlxText;
 import flixel.tile.FlxTilemap;
+import flixel.tile.FlxBaseTilemap.FlxTilemapAutoTiling;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import openfl.Assets;
 
@@ -71,8 +73,10 @@ class GameState extends FlxState {
 		playerSprite = new PlayerSprite(10.5 * TILE_LENGTH, 9 * TILE_LENGTH);
 		add(playerSprite);
 		
+		bgColor = FlxColor.WHITE;
+		
 		tilemap = new FlxTilemap();
-		tilemap.loadMapFromCSV(Assets.getText("level/lvl1.csv"), "png/tiles.png", TILE_LENGTH, TILE_LENGTH, 1);
+		tilemap.loadMapFromCSV(Assets.getText("level/lvl1.csv"), "png/tiles.png", TILE_LENGTH, TILE_LENGTH, FlxTilemapAutoTiling.AUTO);
 		
 		add(tilemap);
 		
